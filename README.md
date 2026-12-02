@@ -1,4 +1,4 @@
-# StoryCorps_Distribution
+# StoryCorps_Distributions
 
 TODO: fill out in prep for code publication
 
