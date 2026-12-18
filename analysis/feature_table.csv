@@ -1,0 +1,49 @@
+Feature,Scale,Group,Name,ShortName,Description,Source
+transcript_duration_mins,Micro,Productivity,Record Duration,Duration,Record length in minutes,Custom software
+nlemmas,Micro,Productivity,Number of Words,Word Count,Total token count for each record,TAACO
+speech_rate,Micro,Productivity,Speech Rate,Speech Rate,Words/minute,Custom software
+nlemma_types,Micro,Diversity,Lemma Type Count,Lemma Types,Total lemma count for each record,TAACO
+lemma_mattr_5,Micro,Diversity,Lexical Diversity (Word-Level),Lexical (Word),The number of unique lemmas (word types) divided by the total number of lemmas (tokens) using a 5 word moving window,TAACO and custom software
+content_mawim_5,Micro,Complexity,Entropy (Word-Level),Entropy (Word),Moving average content word WIM with 5 word window,Custom software
+statement_length,Macro,Productivity,Average Statement Length,Statement Length,Average number of words/statement,Daseg and custom software
+lexical_density_tokens_per_statement,Macro,Productivity,Semantic Information Density,Info. Density,Average number of content words/statement,Daseg and custom software
+lemma_mattr_10,Macro,Diversity,Lexical Diversity (Sentence-Level),Lexical (Sentence),Moving average type-token ratio with a 10 word window,TAACO and custom software
+repeated_content_and_pronoun_lemmas,Macro,Diversity,Givenness,Givenness,Lemma repetition across entire record,TAACO
+cw_wim_sent_average,Macro,Complexity,Entropy (Sentence-Level),Entropy (Sentence),Moving average content word WIM with sentence-length window,Custom software
+adjacent_overlap_all_sent,Macro,Cohesion,Local Lexical Cohesion,Local Lexical,Average lemma repetition across sentences,TAACO
+pronoun_density,Macro,Cohesion,Pronoun Density,Pronoun Density,Third person pronouns/total words,TAACO
+all_connective,Macro,Cohesion,Connective Cohesion,Connective,"This summary measure is calculated using the count of all connectives/total words. These include: actually, admittedly, after, again, all in all, all this time, also,
+alternatively, although, and, anyhow, anyway, arise, arises, arising, arose, as, at last, at least, at
+once, at the same time, at this moment, at this point, because, before, besides, but, by, cause,
+caused, causes, causing, condition, conditional upon, conditions, consequence, consequences,
+consequent, consequently, contrasted with, correspondingly, desire, desired, desires, desiring,
+despite the fact that, due to, enable, enabled, enables, enabling, except that, finally, first, follow
+that, follow the, follow this, followed that, followed the, followed this, following that, follows the,
+follows this, fortunately, from now on, further, furthermore, goal, goals, hence, however, if,
+immediately, in actual fact, in addition, in any case, in any event, in case, in conclusion, in
+contrast, in fact, in order, in other words, in short, in sum, in the end, in the meantime,
+incidentally, instead, it followed that, it follows, it follows that, likewise, made, make, makes,
+making, meanwhile, moreover, nevertheless, next, nonetheless, nor, notwithstanding that, now
+that, on another occasion, on one hand, on the contrary, on the one hand, on the other hand,
+once more, or, otherwise, presently, previously, provided that, purpose of which, pursuant to,
+rather, secondly, similarly, simultaneously, since, so, summarizing, summing up, that is, the last
+time, the previous moment, then, therefore, thereupon, this time, though, throughout, thus, to
+conclude, to return to, to sum up, to summarize, to take an example, to that end, to these ends, to
+this end, to those ends, too, unless, until, up till that time, up to now, well at any rate, whenever,
+whereas, while, yet",TAACO
+conjunctions,Macro,Cohesion,Conjunctive Cohesion,Conjunctive,"Count of ""and,"" and ""but""/total words",TAACO
+coordinating_conjuncts,Macro,Cohesion,Coordinating Cohesion,Coordinating,"Count of ""yet, so, nor, however, therefore""/total words",TAACO
+all_demonstratives,Macro,Cohesion,Demonstrative Cohesion,Demonstrative,"Count of ""this, that, these, those""/total words",TAACO
+sentence_linking,Macro,Cohesion,Sentence-Linking Cohesion,Sentence-Linking,"Count of ""nonetheless, therefore, although, furthermore, whereas, nevertheless,
+whatever, for, however, besides, henceforth, then, yet, if, while, so, but, until, because,
+alternatively, meanwhile, when, since, notwithstanding, whenever, moreover, as, consequently,
+after""/total words",TAACO
+turn_count,Super,Productivity,Number of Turns,Turn Count,Total number of turns,Custom software
+median_turn_length,Super,Productivity,Turn Length,Turn Length,Turn length in seconds,Custom software
+diff_in_med_turn_length,Super,Productivity,Turn Length Difference,Turn Length Diff.,Difference in median turn length across participants,Custom software
+turn_taking_freq,Super,Productivity,Turn Taking Frequency,Turn-Taking Freq.,Turns/minute,Custom software
+statements_per_word,Super,Productivity,Task Information Exchange,Task Info. Exchange,Number of statements/total number of words,Daseg and custom software
+lemma_mattr,Super,Diversity,Interpersonal Lexical Diversity,Interpers. Diversity,Moving-average type-token ratio with 50 word window,TAACO
+word2vec_1_all_para,Super,Diversity,Interpersonal Semantic Similarity,Interpers. Semantic,Word2Vec semantic similarity between turns,TAACO and custom software
+cw_wim_2_all_para,Super,Complexity,Entropy (Interpersonal),Entropy (Interpers.),Moving average content word WIM per 2 turns,Custom software
+adjacent_overlap_all_para_div_seg,Super,Cohesion,Interpersonal Lexical Cohesion,Interpers. Lexical,Word type overlap across turns/total turns,TAACO and custom software

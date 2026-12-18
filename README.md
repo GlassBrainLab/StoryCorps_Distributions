@@ -2,11 +2,17 @@
 
 TODO: fill out in prep for code publication
 
+## Figure and summary scripts
+
+The `analysis/` folder has the scripts that make the corpus comparison figures (Figs. S2, S4, S5), the standardized
+median curves and trajectory shapes (Fig. 3, Fig. S33), the peak-age summaries, the feature summary table (Table S2), and the SI appendix pages.
+See [analysis/README.md](analysis/README.md) for installation, input formats, and usage.
+
 ## Installation
 
 Clone this repository and its submodules using:
 
-`git clone --recurse-submodules https://github.com/GlassBrainLab/StoryCorps_Distribution.git`
+`git clone --recurse-submodules https://github.com/GlassBrainLab/StoryCorps_Distributions.git`
 
 ## TAACO Submodule
 
@@ -22,6 +28,6 @@ For more information on this license, see: https://creativecommons.org/licenses/
 
 ### To Install
 
-If you cloned the StoryCorps_Distribution repo without submodules, you can easily add them using: 
+If you cloned the StoryCorps_Distributions repo without submodules, you can easily add them using: 
 
 `git submodule update --init --recursive`
