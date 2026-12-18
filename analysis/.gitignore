@@ -1,0 +1,9 @@
+# outputs and local data (never commit StoryCorps data: it is covered by a data-use agreement)
+figures/
+appendix/
+data/
+results/
+synthetic_data/
+smoke_test_output/
+__pycache__/
+.DS_Store
