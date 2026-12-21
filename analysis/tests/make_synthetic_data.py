@@ -17,6 +17,9 @@ candor/all_surveys.csv                       stand-in for the CANDOR survey file
 norm_curves/wls_fit/_data/reference/         polynomial fits, centile equations, peak/trough CIs
 norm_curves/hd_quantiles/_data/reference/    Harrell-Davis centile curves (here: plain per-age percentiles)
 norm_curves/wls_fit/quantile_charts/reference/   centile-curve figures (placeholders)
+storycorps_audio_database.csv                one row per conversation: duration, participation records, transcript path
+storycorps_participants_database.csv         participation record -> participant
+storycorps_archive/transcripts/              word-level transcripts (one word per row); paths are relative to --output-dir
 
 Example
 -------
@@ -130,4 +133,36 @@ for feature_index, feature in enumerate(features):
     plt.close(fig)
 
 df_ref.to_csv(os.path.join(out, 'interview_level_data_db_min_5_samples.csv'), index=False)
+
+# ---- audio and participant databases and word-level transcripts (for count_database_magnitude.py) ----
+# a separate random stream, so the files above stay the same as before these were added
+rng_db = np.random.default_rng(args.seed + 1)
+extra_ids = [f'SYN{i:06d}' for i in range(n, n + 200)] # conversations that aren't in the file list
+audio_ids = [i for i in file_ids if rng_db.random() > 0.01] + extra_ids # a few file-list records missing from the audio db
+transcript_dir = os.path.join(out, 'storycorps_archive', 'transcripts')
+os.makedirs(transcript_dir, exist_ok=True)
+person_ids = [f'{rng_db.integers(16**8):08x}-0000-4000-8000-{k:012x}' for k in range(int(0.8 * len(audio_ids)))]
+date_of = dict(zip(df_db['sc_file_id'], df_db['sc_created_date']))
+audio_rows, participant_rows = [], []
+for file_id in audio_ids:
+    records = [f'{rng_db.integers(16**8):08x}-1111-4000-8000-{len(participant_rows) + k:012x}' for k in range(2)]
+    for record in records:
+        participant_rows.append({'gbl_participation_record_uuid': record.upper() if rng_db.random() < 0.5 else record,
+                                 'participant_uuid': person_ids[rng_db.integers(len(person_ids))]})
+    transcript = ''
+    if rng_db.random() < 0.97: # a few conversations without a transcript
+        transcript = f'storycorps_archive/transcripts/{file_id}.csv'
+        words = rng_db.choice(['we', 'went', 'to', 'the', 'lake', 'and', '', ' '], size=rng_db.integers(20, 200))
+        pd.DataFrame({'start': np.arange(len(words)) * 0.4, 'text': words}).to_csv(os.path.join(out, transcript), index=False)
+    audio_rows.append({'sc_file_id': file_id,
+                       'gbl_audio_duration_s': rng_db.uniform(1500, 2700) if rng_db.random() < 0.99 else np.nan,
+                       'gbl_participation_record_uuids': str(records),
+                       'gbl_wordlevel_transcript_path': transcript,
+                       'gbl_control': rng_db.random() < 0.05, 'gbl_was_deduplicated': rng_db.random() < 0.05,
+                       'primary_language': rng_db.choice(['English', 'Spanish']),
+                       'sc_created_date': date_of.get(file_id, '2010-01-01')})
+participant_rows = participant_rows[:-10] # a few participation records missing from the participant db
+pd.DataFrame(audio_rows).to_csv(os.path.join(out, 'storycorps_audio_database.csv'), index=False)
+pd.DataFrame(participant_rows).to_csv(os.path.join(out, 'storycorps_participants_database.csv'), index=False)
+
 print(f'Synthetic data for {len(df_ref)} reference records and {len(features)} features written to {out}')
