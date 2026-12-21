@@ -2,8 +2,8 @@
 
 This README is for the Glass Brain Lab transcription and diarization pipeline, in particular. This 
 pipeline is made up of the primary script called `transcribe_diarize_with_timestamps_whisperx.py` 
-and is followed by two post-processing scripts: `convert_wordlevel_speaker_to_utterance.py` and 
-`make_transcripts_match.py`.
+and is followed by post-processing scripts: `map_extra_speakers.py`, `convert_wordlevel_speaker_to_utterance.py`, 
+and `make_transcripts_match.py`.
 
 ## Installation
 
@@ -38,12 +38,12 @@ Then pin the following packages to the versions known to work with this pipeline
 
 ```bash
 pip install \
-    "pyannote.audio==3.4.0" \
-    "huggingface_hub==0.36.0" \
-    "transformers==4.57.3" \
-    "lightning==2.6.0" \
-    "pytorch-lightning==2.5.5" \
-    "torchmetrics==1.8.2"
+    "pyannote.audio==3.3.2" \
+    "huggingface_hub==0.33.2" \
+    "transformers==4.53.1" \
+    "lightning==2.5.2" \
+    "pytorch-lightning==2.5.2" \
+    "torchmetrics==1.7.4"
 ```
 
 These pins are necessary because newer versions of these packages have breaking API changes

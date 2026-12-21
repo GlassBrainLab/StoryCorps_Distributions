@@ -40,7 +40,7 @@ Install the packages pinned to the versions used for the published research:
 
 ```bash
 pip install \
-    "transformers==4.51.3" \
+    "transformers==4.55.2" \
     "datasets==3.3.2" \
     "torch==2.6.0" \
     "pandas==2.3.3" \

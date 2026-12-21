@@ -6,7 +6,20 @@ TODO: fill out in prep for code publication
 
 The `analysis/` folder has the scripts that make the corpus comparison figures (Figs. S2, S4, S5), the standardized
 median curves and trajectory shapes (Fig. 3, Fig. S33), the peak-age summaries, the feature summary table (Table S2), and the SI appendix pages.
+
 See [analysis/README.md](analysis/README.md) for installation, input formats, and usage.
+
+## Dialog Act Segmentation
+
+The `dialog_act_segmentation/` folder contains the GBL pipeline for assigning Dialog Act (DA) labels to word-level transcripts using the Longformer Switchboard Dialog Act model (Zelasko et al., 2021). DA labels are used to identify statements within each transcript (Appendix E.6), which are then used to derive two productivity features: Average statement length and Semantic information density, as reported in Table S2 and Fig. S12–S13.
+
+See [dialog_act_segmentation/README.md](dialog_act_segmentation/README.md) for installation, input formats, and usage.
+
+## Transcription and Diarization
+
+The `transcription_and_diarization/` folder contains the GBL pipeline for converting audio files into word-level transcripts with speaker labels, using WhisperX for transcription and Pyannote for diarization. This pipeline produced the transcripts from which all 27 communication features were extracted (Appendix E). Closely related scripts, such as the one for audio deduplication, are also shared here.
+
+See [transcription_and_diarization/README.md](transcription_and_diarization/README.md) for installation, input formats, and usage.
 
 ## Installation
 
