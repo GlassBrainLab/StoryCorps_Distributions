@@ -41,6 +41,12 @@ The `metric_calculation/` folder has the scripts that calculate the communicatio
 
 See [metric_calculation/README.md](metric_calculation/README.md) for installation, input formats, and usage.
 
+## Demographics Cleaning: Sex and Race and Ethnicity
+
+The `clean_demographics/` folder has the scripts that clean and summarize participant sex and race and ethnicity (Table S1).
+
+TODO: Add README
+
 ## Installation
 
 Clone this repository and its submodules using:
