@@ -9,11 +9,25 @@ median curves and trajectory shapes (Fig. 3, Fig. S33), the peak-age summaries, 
 
 See [analysis/README.md](analysis/README.md) for installation, input formats, and usage.
 
+The `norm_curves/` folder has the scripts that calculate the centile polynomials and make the reference and group comparison centile figures (Figs. 2, 4, S6-S32), and the tables giving equation for the centile curves (Tables S3-S29).
+
+See [norm_curves/README.md](norm_curves/README.md) for installation, input formats, and usage.
+
+The `word_allotax/` folder has the scripts that create the allotaxonograph figures showing divergence in word usage between corpora (Figs. S1 and S3).
+
+See [word_allotax/README.md](word_allotax/README.md) for installation, input formats, and usage.
+
 ## Dialog Act Segmentation
 
 The `dialog_act_segmentation/` folder contains the GBL pipeline for assigning Dialog Act (DA) labels to word-level transcripts using the Longformer Switchboard Dialog Act model (Zelasko et al., 2021). DA labels are used to identify statements within each transcript (Appendix E.6), which are then used to derive two productivity features: Average statement length and Semantic information density, as reported in Table S2 and Fig. S12–S13.
 
 See [dialog_act_segmentation/README.md](dialog_act_segmentation/README.md) for installation, input formats, and usage.
+
+## Downloading Data
+
+The `download_data/` folder has the scripts that download the StoryCorps audio and metadata from the StoryCorps Archive.
+
+See [download_data/README.md](download_data/README.md) for installation, input formats, and usage.
 
 ## Transcription and Diarization
 
