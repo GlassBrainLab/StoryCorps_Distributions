@@ -35,6 +35,12 @@ The `transcription_and_diarization/` folder contains the GBL pipeline for conver
 
 See [transcription_and_diarization/README.md](transcription_and_diarization/README.md) for installation, input formats, and usage.
 
+## Metric Calculation
+
+The `metric_calculation/` folder has the scripts that calculate the communication features for each record.
+
+See [metric_calculation/README.md](metric_calculation/README.md) for installation, input formats, and usage.
+
 ## Installation
 
 Clone this repository and its submodules using:
