@@ -1,0 +1,30 @@
+## Transcript post-processing
+
+These scripts apply post-processing steps to the formatted transcripts. They should be run in order.
+
+## 1. make_transcripts_match.py
+Correct differences in punctuation so that word-level and utterance-level transcripts output from WhisperX pipeline match across punctuation, words, time, and speaker labels.
+
+## 2. convert_wordlevel_speaker_to_utterance.py
+Adjust word-level speaker labels so that they are applied at the utterance-level. 
+
+## 3. find_repeats_in_transcript.py
+Compare the text across a transcript to identify whether it likely repeats itself.
+
+## Installation
+
+### 1. Create a Python environment
+
+```bash
+conda create -n your_environment_name python=3.9.12
+conda activate your_environment_name
+```
+
+### 2. Install packages
+
+```bash
+conda install \
+	"scipy==1.10.1" \
+	"pandas==1.4.4" \
+	"matplotlib==3.7.1" 
+```
