@@ -1,9 +1,16 @@
 # GBL Transcription and Diarization Pipeline
 
-This README is for the Glass Brain Lab transcription and diarization pipeline, in particular. This 
-pipeline is made up of the primary script called `transcribe_diarize_with_timestamps_whisperx.py` 
-and is followed by post-processing scripts: `map_extra_speakers.py`, `convert_wordlevel_speaker_to_utterance.py`, 
-and `make_transcripts_match.py`.
+This README covers the Glass Brain Lab transcription and diarization pipeline and all closely
+related scripts. The pipeline includes:
+
+- **Preprocessing:** identifying and trimming duplicate audio segments (`identify_duplicates/`,
+  `audio_deduplication/`) and detecting the language of each audio file (`language_detection/`)
+- **Transcription and diarization:** `transcribe_diarize_with_timestamps_whisperx.py`
+- **Transcript post-processing:** `transcript_processing/`
+
+**Note:** the preprocessing and post-processing subfolders each use their own conda environments,
+separate from the main transcription environment described in the Installation section below.
+See each subfolder's README for its own installation instructions.
 
 ## Installation
 
@@ -67,7 +74,23 @@ The speaker diarization step requires a Hugging Face account and access token:
 
 **A. Identifying Duplicated Audio**
 
-TODO: Ardyn to fill in
+The `identify_duplicates/` folder contains a three-step pipeline for detecting audio files with
+repeating or duplicate segments. Steps 1 and 2 are broad searches using different signal
+processing approaches; Step 3 is a fine-grained search that identifies the number of repeats
+and where to trim:
+
+1. **lfilter SNR broad search** (`check_for_doubling_segment_lfilter_by_batch.py` +
+   `check_for_doubling_by_batch_segment_lfilter.sh`): computes the signal-to-noise ratio of
+   cross-correlation between a template audio segment and the full audio signal.
+2. **MFCC broad search** (`check_for_doubling_segment_mfcc_by_batch.py` +
+   `check_for_doubling_by_batch_segment_mmfc.sh`): computes the Euclidean distance of Mel
+   frequency cepstral coefficients between a template segment and the full signal.
+3. **lfilter fine-grained** (same Python script as Step 1 +
+   `check_for_doubling_by_batch_segment_lfilter_for_repeats.sh`): identifies the number of
+   repeats in each flagged file and where to trim to remove them.
+
+This pipeline uses a **separate conda environment** (`audio_repeats`) from the main
+transcription pipeline. See `identify_duplicates/README.md` for installation.
 
 **B. Trimming Duplicated Audio**
 
@@ -109,6 +132,25 @@ python audio_deduplication.py \
 
 See the docstrings at the top of each script for full argument details.
 
+### Language Detection
+
+The `language_detection/` folder detects the spoken language of each audio file using
+[OpenAI Whisper](https://github.com/openai/whisper) (not WhisperX). Language detection can
+be run before, after, or in parallel with transcription — it only requires the audio files.
+
+- `language_detection_methods_by_batch.py`: runs Whisper on a batch of audio files and
+  outputs a CSV of per-file language detection probabilities.
+- `language_detection_by_batch_using_file_list.sh`: SLURM batch submitter for running the
+  Python script on the VACC cluster. Update `SCRIPTS_MOUNT` and `OUTDIR` before use.
+
+**Output:** a CSV of language probabilities per file. This output is consumed by
+`reference_tables/creating_from_scratch/clean_up_audio_table.py` (Step 3: add language
+detection results) when building the reference tables.
+
+**Environment:** this step uses a `whisper` conda environment that must have the `whisper`
+package installed (OpenAI Whisper, not WhisperX). The `whisper` package is separate from
+the `gbl_xscription_pipeline` environment used for transcription.
+
 ## Transcription and Diarization
 
 To run `transcribe_diarize_with_timestamps_whisperx.py` on a single file, make sure your 
@@ -125,6 +167,20 @@ python transcribe_diarize_with_timestamps_whisperx.py \
 More examples showing the different ways to run this script, along with explanations of the run 
 arguments, can be found in the docstring at the top of the file.
 
-## Post-processing
+## Transcript Post-processing
 
-TODO: Ardyn to fill in
+The `transcript_processing/` folder contains three scripts that apply post-processing steps to
+the formatted transcripts output from the WhisperX pipeline. Run them in the order listed:
+
+1. **`make_transcripts_match.py`**: corrects punctuation differences between word-level (CSV)
+   and utterance-level (TXT) transcripts so that both outputs agree on punctuation, words,
+   timing, and speaker labels.
+2. **`convert_wordlevel_speaker_to_utterance.py`**: converts word-level speaker labels (mapped
+   onto word-level CSVs) to utterance-level speaker labels, using majority-speaker logic within
+   each utterance's time window.
+3. **`find_repeats_in_transcripts.py`**: compares text across a transcript to identify whether
+   it likely repeats itself — a text-based complement to the audio-level duplicate detection in
+   `identify_duplicates/`.
+
+This pipeline uses a **separate conda environment** from the main transcription pipeline.
+See `transcript_processing/README.md` for installation.
