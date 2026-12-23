@@ -1,0 +1,5 @@
+# Packages for the scripts in reference_tables/, tested with Python 3.11.18.
+# Install with: pip install -r requirements.txt
+pandas
+unidecode
+mutagen    # used only by creating_from_scratch/add_audio_duration.py
