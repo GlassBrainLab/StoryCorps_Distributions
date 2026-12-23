@@ -10,7 +10,7 @@
 # - 12/22/2026 (AO): created public release version
 
 # Define paths
-SCRIPTS_MOUNT=$HOME/scratch/glass-brain-lab-vacc/scripts
+SCRIPTS_MOUNT=/path/to/your/scripts  # update to the directory containing language_detection_methods_by_batch.py
 OUTDIR=/your_path_here/whisper_language_detection/by_batch
 
 # Args
