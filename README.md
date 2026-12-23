@@ -1,6 +1,8 @@
 # StoryCorps_Distributions
 
-TODO: fill out in prep for code publication
+This repository contains the Glass Brain Lab's code for building the StoryCorps reference tables,
+transcribing and diarizing audio, running dialog act segmentation, and generating the figures
+and summary statistics for the associated publication.
 
 ## Figure and summary scripts
 
@@ -46,6 +48,18 @@ See [metric_calculation/README.md](metric_calculation/README.md) for installatio
 The `clean_demographics/` folder has the scripts that clean and summarize participant sex and race and ethnicity (Table S1).
 
 TODO: Add README
+## Reference Tables
+
+The `reference_tables/` folder contains the scripts used to build and maintain the two
+GBL StoryCorps reference tables: `storycorps_audio_database` (one record per audio file)
+and `storycorps_participants_database` (one record per participant per interview session).
+These tables serve as the primary inputs to the analysis and dialog act segmentation pipelines.
+
+The folder is organized into two subfolders:
+- `creating_from_scratch/` — a 5-stage pipeline to build the tables from raw archive data
+- `maintenance/` — scripts to audit, update, and maintain the tables and archive files
+
+See [reference_tables/README.md](reference_tables/README.md) for installation, folder structure, and usage.
 
 ## Installation
 
